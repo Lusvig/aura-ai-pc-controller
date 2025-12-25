@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura-ai-controller"
+version = "0.1.0a0"
+description = "Privacy-first AI-powered PC control system (alpha scaffold)"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "Aura AI Controller Contributors" }]
+license = { text = "AGPL-3.0" }
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: End Users/Desktop",
+  "Topic :: Desktop Environment",
+  "License :: OSI Approved :: GNU Affero General Public License v3",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+  "psutil>=5.9.6",
+  "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+ui = ["customtkinter>=5.2.0"]
+full = [
+  "pillow>=10.0.0",
+  "pytesseract>=0.3.10",
+  "pyautogui>=0.9.54",
+  "pynput>=1.7.6",
+  "google-generativeai>=0.3.0",
+]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "pytest-cov>=4.1"]
+
+[project.scripts]
+aura-ai = "aura_ai_controller.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
